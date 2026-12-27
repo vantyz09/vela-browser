@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vela — Мінімалістичний темний браузер для Windows</title>
+  <meta name="description" content="Завантажте Vela — швидкий, мінімалістичний темний браузер на базі Chromium з профілем Google та гнучкими налаштуваннями." />
+  <link rel="icon" type="image/png" href="assets/icon.png" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bg-glow bg-glow-1" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow-2" aria-hidden="true"></div>
+
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#top" class="brand">
+        <img src="assets/icon.png" alt="Vela" class="brand-icon" />
+        <span>Vela</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Навігація">
+        <a href="#features">Можливості</a>
+        <a href="#profile">Профіль Google</a>
+        <a href="#customize">Налаштування</a>
+        <a href="#download">Завантажити</a>
+      </nav>
+
+      <a href="#download" class="btn btn-sm btn-primary download-link">Завантажити</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero container">
+      <div class="pill">
+        <span class="pill-dot"></span>
+        <span>Версія 1.2.0 · Windows 10/11 (64-bit) · Chromium</span>
+      </div>
+
+      <h1>Браузер, який не заважає думати.</h1>
+      <p class="hero-sub">
+        Швидкий, темний і мінімалістичний десктопний браузер на рушії Chromium із профілем Google, вкладками та повним контролем вигляду.
+      </p>
+
+      <div class="hero-actions">
+        <a href="https://github.com/Maksimes-doctom/vela-browser/releases/latest/download/Vela.exe" download="Vela.exe" class="btn btn-lg btn-primary download-link" id="hero-download">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="7 10 12 15 17 10"></polyline>
+            <line x1="12" y1="15" x2="12" y2="3"></line>
+          </svg>
+          <span>Завантажити Vela.exe</span>
+        </a>
+        <a href="#features" class="btn btn-lg btn-ghost">Переглянути можливості</a>
+      </div>
+
+      <div class="hero-meta">
+        <span>Портативний файл · ~80 МБ</span>
+        <span class="dot">·</span>
+        <span>Без інсталятора</span>
+        <span class="dot">·</span>
+        <span>Безкоштовно</span>
+      </div>
+
+      <!-- Interactive Browser Mockup -->
+      <div class="mockup-wrap">
+        <div class="mockup" id="browser-mockup">
+          <div class="mock-tabbar">
+            <div class="mock-brand">
+              <img src="assets/icon.png" alt="" width="15" height="15" />
+            </div>
+            <div class="mock-tabs">
+              <button type="button" class="mock-tab active" data-mock="newtab">Нова вкладка</button>
+              <button type="button" class="mock-tab" data-mock="settings">Налаштування</button>
+            </div>
+            <div class="mock-plus">+</div>
+            <div class="mock-win-btns" aria-hidden="true">
+              <span>—</span><span>□</span><span class="mock-close">×</span>
+            </div>
+          </div>
+
+          <div class="mock-toolbar">
+            <div class="mock-nav-btns" aria-hidden="true">
+              <span>←</span><span>→</span><span>↻</span><span>⌂</span>
+            </div>
+            <div class="mock-omnibox" id="mock-url">
+              <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="11" cy="11" r="7"></circle>
+                <line x1="20" y1="20" x2="16.2" y2="16.2"></line>
+              </svg>
+              <span>Пошук у Google або введіть адресу</span>
+            </div>
+            <button type="button" class="mock-profile" id="mock-profile-btn" title="Профіль Google">
+              <span>G</span>
+            </button>
+          </div>
+
+          <div class="mock-viewport">
+            <!-- New Tab view -->
+            <div class="mock-screen active" id="mock-screen-newtab">
+              <div class="mock-clock" id="mock-clock">14:40</div>
+              <div class="mock-date">Сучасний темний інтерфейс</div>
+              <div class="mock-search">Пошук у Google або введіть адресу сайту</div>
+              <div class="mock-tiles">
+                <div class="mock-tile"><span>G</span>Google</div>
+                <div class="mock-tile"><span style="color:#f87171">▶</span>YouTube</div>
+                <div class="mock-tile"><span style="color:#cbd5e1">W</span>Вікіпедія</div>
+                <div class="mock-tile"><span style="color:#a78bfa">GH</span>GitHub</div>
+                <div class="mock-tile"><span style="color:#38bdf8">TG</span>Telegram</div>
+                <div class="mock-tile"><span style="color:#fb923c">R</span>Reddit</div>
+              </div>
+            </div>
+
+            <!-- Settings view -->
+            <div class="mock-screen" id="mock-screen-settings">
+              <div class="mock-settings-grid">
+                <div class="mock-s-row">
+                  <div>
+                    <strong>Пошукова система</strong>
+                    <small>Google, DuckDuckGo, Brave, Bing, Ecosia</small>
+                  </div>
+                  <span class="mock-chip">Google</span>
+                </div>
+                <div class="mock-s-row">
+                  <div>
+                    <strong>Колір акценту</strong>
+                    <small>Спробуйте перемкнути прямо зараз</small>
+                  </div>
+                  <div class="mock-swatches">
+                    <button type="button" class="mock-swatch active" data-accent="#5b8cff" style="--sw:#5b8cff" aria-label="Синій"></button>
+                    <button type="button" class="mock-swatch" data-accent="#8b5cf6" style="--sw:#8b5cf6" aria-label="Фіолетовий"></button>
+                    <button type="button" class="mock-swatch" data-accent="#06b6d4" style="--sw:#06b6d4" aria-label="Бірюзовий"></button>
+                    <button type="button" class="mock-swatch" data-accent="#22c55e" style="--sw:#22c55e" aria-label="Зелений"></button>
+                    <button type="button" class="mock-swatch" data-accent="#ec4899" style="--sw:#ec4899" aria-label="Рожевий"></button>
+                  </div>
+                </div>
+                <div class="mock-s-row">
+                  <div>
+                    <strong>При запуску Vela</strong>
+                    <small>Відновлювати останні відкриті вкладки</small>
+                  </div>
+                  <span class="mock-toggle"></span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Floating profile popover inside mockup -->
+            <div class="mock-popover" id="mock-popover">
+              <div class="mock-pop-avatar">G</div>
+              <strong>Профіль Google</strong>
+              <p>Вхід через безпечний OAuth 2.0 (PKCE) прямо у браузері.</p>
+              <span class="mock-pop-btn">Увійти через Google</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features -->
+    <section id="features" class="section container">
+      <div class="section-head">
+        <span class="eyebrow">Можливості</span>
+        <h2>Усе потрібне для щоденного серфінгу</h2>
+        <p>Без візуального шуму, нав’язливих панелей та зайвих фонових сервісів.</p>
+      </div>
+
+      <div class="features-grid">
+        <article class="card">
+          <div class="card-icon">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="9"/><path d="M12 3a14 14 0 0 1 0 18a14 14 0 0 1 0-18z"/><line x1="3" y1="12" x2="21" y2="12"/></svg>
+          </div>
+          <h3>Сучасний рушій Chromium</h3>
+          <p>Повна сумісність із YouTube, Google, GitHub, Telegram Web та сучасними веб-додатками завдяки Electron 35 і <code>WebContentsView</code>.</p>
+        </article>
+
+        <article class="card">
+          <div class="card-icon">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+          </div>
+          <h3>Темний мінімалізм</h3>
+          <p>Власна панель вкладок без стандартної рамки Windows, м’які контрасти та фокус на контенті сайтів.</p>
+        </article>
+
+        <article class="card">
+          <div class="card-icon">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="4" width="18" height="16" rx="3"/><line x1="3" y1="9" x2="21" y2="9"/></svg>
+          </div>
+          <h3>Вкладки та гарячі клавіші</h3>
+          <p><code>Ctrl+T</code>, <code>Ctrl+W</code>, <code>Ctrl+Shift+T</code>, <code>Ctrl+L</code>, <code>Ctrl+1..9</code>, перемикання масштабу та відновлення сесії після запуску.</p>
+        </article>
+
+        <article class="card">
+          <div class="card-icon">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          </div>
+          <h3>Профіль Google</h3>
+          <p>Кнопка профілю справа зверху отримує ваш аватар, ім’я та пошту через офіційний OAuth 2.0 (PKCE) у системному браузері.</p>
+        </article>
+
+        <article class="card">
+          <div class="card-icon">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          </div>
+          <h3>Гнучкі налаштування</h3>
+          <p>Вибір пошукової системи, 6 кольорів акценту, домашня сторінка, масштаб за замовчуванням та очищення кешу в один клік.</p>
+        </article>
+
+        <article class="card">
+          <div class="card-icon">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 2.5l7.5 3v6c0 5-3.4 9.2-7.5 10.5C7.9 20.7 4.5 16.5 4.5 11.5v-6L12 2.5z"/></svg>
+          </div>
+          <h3>Ізоляція та приватність</h3>
+          <p>Кожен сайт працює в пісочниці (<code>sandbox: true</code>, <code>contextIsolation: true</code>) без доступу до Node.js або налаштувань браузера.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Profile & Settings Split -->
+    <section id="profile" class="section container split">
+      <div class="split-text">
+        <span class="eyebrow">Профіль Google</span>
+        <h2>Ваш акаунт — прямо справа зверху</h2>
+        <p>
+          Vela використовує стандартний протокол OAuth 2.0 із захистом PKCE та локальним loopback-поверненням. Жодних паролів усередині додатку — авторизація відбувається у вашому системному браузері Google.
+        </p>
+        <ul class="check-list">
+          <li>Автоматичне завантаження фото профілю, імені та email</li>
+          <li>Акуратне спливаюче вікно поверх будь-якого сайту</li>
+          <li>Локальне збереження у <code>%APPDATA%\Vela\profile.json</code></li>
+          <li>Швидкий вихід та керування акаунтом Google в один клік</li>
+        </ul>
+      </div>
+
+      <div class="profile-preview-card" id="customize">
+        <div class="pp-header">
+          <div class="pp-avatar">G</div>
+          <div>
+            <div class="pp-title">Олег Коваленко</div>
+            <div class="pp-sub">приклад@gmail.com</div>
+          </div>
+          <span class="pp-tag">Google</span>
+        </div>
+        <div class="pp-sep"></div>
+        <div class="pp-item">↗ Керувати акаунтом Google</div>
+        <div class="pp-item">⚙ Налаштування профілю</div>
+        <div class="pp-item pp-danger">↪ Вийти з профілю</div>
+      </div>
+    </section>
+
+    <!-- Download Section -->
+    <section id="download" class="section container">
+      <div class="download-box">
+        <img src="assets/icon.png" alt="Vela" class="dl-icon" />
+        <h2>Готові спробувати Vela?</h2>
+        <p>Завантажте портативний файл <code>Vela.exe</code> та запустіть його одразу — без інсталяції та складних налаштувань.</p>
+
+        <div class="dl-actions">
+          <a href="https://github.com/Maksimes-doctom/vela-browser/releases/latest/download/Vela.exe" download="Vela.exe" class="btn btn-lg btn-primary download-link" id="main-download">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="7 10 12 15 17 10"></polyline>
+              <line x1="12" y1="15" x2="12" y2="3"></line>
+            </svg>
+            <span>Завантажити для Windows (Vela.exe)</span>
+          </a>
+        </div>
+
+        <div class="dl-specs">
+          <div><span>Версія</span><strong>1.2.0</strong></div>
+          <div><span>Платформа</span><strong>Windows 10 / 11 (x64)</strong></div>
+          <div><span>Тип файлу</span><strong>Portable <code>.exe</code> (~80 МБ)</strong></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="brand">
+        <img src="assets/icon.png" alt="Vela" class="brand-icon" />
+        <span>Vela Browser</span>
+      </div>
+      <div class="footer-note">Створено на базі Electron та Chromium · 2026</div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
